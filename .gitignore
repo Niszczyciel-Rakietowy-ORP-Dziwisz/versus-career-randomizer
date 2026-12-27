@@ -1,0 +1,13 @@
+.venv/
+.venv-*/
+venv/
+__pycache__/
+*.py[cod]
+build/
+dist/
+
+# user ignored
+TODO.txt
+bckp/
+old/
+.vscode/
