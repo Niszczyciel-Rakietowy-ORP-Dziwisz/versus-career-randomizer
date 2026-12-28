@@ -86,7 +86,7 @@ class GuiScalingTests(unittest.TestCase):
             )
 
     def randomize_with_seed(self, seed):
-        with mock.patch("versus_randomizer_gui_new.random.SystemRandom") as system_random:
+        with mock.patch("versus_randomizer_gui.random.SystemRandom") as system_random:
             system_random.return_value.randint.return_value = seed
             self.app.randomize()
 
@@ -187,7 +187,7 @@ class GuiScalingTests(unittest.TestCase):
         self.assertNotIn("Credits", self.app.tabview._name_list)
 
         with mock.patch(
-            "versus_randomizer_gui_new.random.SystemRandom"
+            "versus_randomizer_gui.random.SystemRandom"
         ) as system_random:
             system_random.return_value.randrange.return_value = 0
             self.app.credits_button.invoke()
@@ -323,7 +323,7 @@ class GuiScalingTests(unittest.TestCase):
         self.assertGreater(len(gallery_images), start_index + 1)
 
         with mock.patch(
-            "versus_randomizer_gui_new.random.SystemRandom"
+            "versus_randomizer_gui.random.SystemRandom"
         ) as system_random:
             system_random.return_value.randrange.return_value = start_index
             self.app.credits_button.invoke()
@@ -1036,7 +1036,7 @@ class GuiScalingTests(unittest.TestCase):
             reset_button = self.app.preset_controls["weights"]["reset_button"]
 
             with mock.patch(
-                "versus_randomizer_gui_new.messagebox.askyesno",
+                "versus_randomizer_gui.messagebox.askyesno",
                 return_value=False,
             ) as confirm:
                 reset_button.invoke()
@@ -1044,7 +1044,7 @@ class GuiScalingTests(unittest.TestCase):
             self.assertEqual(self.app.get_current_weights(), before_cancel)
 
             with mock.patch(
-                "versus_randomizer_gui_new.messagebox.askyesno",
+                "versus_randomizer_gui.messagebox.askyesno",
                 return_value=True,
             ) as confirm:
                 reset_button.invoke()
@@ -1102,7 +1102,7 @@ class GuiScalingTests(unittest.TestCase):
             clear_button = self.app.preset_controls["nicknames"]["clear_button"]
 
             with mock.patch(
-                "versus_randomizer_gui_new.messagebox.askyesno",
+                "versus_randomizer_gui.messagebox.askyesno",
                 return_value=False,
             ) as confirm:
                 clear_button.invoke()
@@ -1110,7 +1110,7 @@ class GuiScalingTests(unittest.TestCase):
             self.assertEqual([entry.get() for entry in self.app.player_entries], before_cancel)
 
             with mock.patch(
-                "versus_randomizer_gui_new.messagebox.askyesno",
+                "versus_randomizer_gui.messagebox.askyesno",
                 return_value=True,
             ) as confirm:
                 clear_button.invoke()
@@ -1719,7 +1719,7 @@ class GuiScalingTests(unittest.TestCase):
             )
 
             with mock.patch(
-                "versus_randomizer_gui_new.messagebox.askyesno",
+                "versus_randomizer_gui.messagebox.askyesno",
                 return_value=True,
             ):
                 self.app.preset_controls["nicknames"]["clear_button"].invoke()
@@ -1928,7 +1928,7 @@ class GuiScalingTests(unittest.TestCase):
             self.assertEqual(self.app.strength_controls["Huntsman"].value_entry.get(), "9")
 
             # Reserved built-in 'Default' name cannot be overwritten as a custom preset
-            with mock.patch("versus_randomizer_gui_new.messagebox.showerror") as error_box:
+            with mock.patch("versus_randomizer_gui.messagebox.showerror") as error_box:
                 self.assertFalse(self.app._save_current_preset("strengths", "Default"))
             error_box.assert_called_once()
 
@@ -1988,7 +1988,7 @@ class GuiScalingTests(unittest.TestCase):
 
             # Reset restores defaults and selects Default preset without deleting saved presets
             with mock.patch(
-                "versus_randomizer_gui_new.messagebox.askyesno",
+                "versus_randomizer_gui.messagebox.askyesno",
                 return_value=True,
             ):
                 controls["reset_button"].invoke()
@@ -2047,7 +2047,7 @@ class GuiScalingTests(unittest.TestCase):
                 self.app._set_entry_text(entry, name)
 
             with mock.patch(
-                "versus_randomizer_gui_new.random.SystemRandom"
+                "versus_randomizer_gui.random.SystemRandom"
             ) as system_random:
                 system_random.return_value.randint.side_effect = [7654321, 1234567]
                 self.app.randomize()
@@ -2386,7 +2386,7 @@ class GuiScalingTests(unittest.TestCase):
             for cls_slider in self.app.weight_controls["Bardin Goreksson"]["classes"].values():
                 cls_slider.set_value(0)
 
-            with mock.patch("versus_randomizer_gui_new.messagebox.showwarning") as warn:
+            with mock.patch("versus_randomizer_gui.messagebox.showwarning") as warn:
                 self.app.randomize()
             warn.assert_called_once()
             self.assertIn("Not enough active characters", warn.call_args.args[0])
@@ -2404,7 +2404,7 @@ class GuiScalingTests(unittest.TestCase):
                 ("Sienna Fuegonasus", "Battle Wizard"),
                 ("Markus Kruber", "Mercenary"),
             ]
-            with mock.patch("versus_randomizer_gui_new.messagebox.showwarning") as warn:
+            with mock.patch("versus_randomizer_gui.messagebox.showwarning") as warn:
                 self.app.team_a_reroll_buttons[3].invoke()
             warn.assert_called_once()
             self.assertIn("No active characters", warn.call_args.args[0])
@@ -2416,7 +2416,7 @@ class GuiScalingTests(unittest.TestCase):
                 self.app._set_entry_text(entry, name)
             for entry, name in zip(self.app.team_b_player_entries, ["B1", "B2", "B3", "B4"]):
                 self.app._set_entry_text(entry, name)
-            with mock.patch("versus_randomizer_gui_new.messagebox.showwarning") as warn:
+            with mock.patch("versus_randomizer_gui.messagebox.showwarning") as warn:
                 self.app.randomize()
             warn.assert_called_once()
             self.assertIn("Team B", warn.call_args.args[1])

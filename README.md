@@ -7,7 +7,7 @@ Run the setup script from the project directory:
 ```bash
 bash setup.sh
 source .venv/bin/activate
-python versus_randomizer_gui_new.py
+python versus_randomizer_gui.py
 ```
 
 The script creates `.venv` beside the project and installs the dependencies
@@ -29,7 +29,7 @@ In PowerShell, from the project directory:
 ```powershell
 py -3 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe .\versus_randomizer_gui_new.py
+.\.venv\Scripts\python.exe .\versus_randomizer_gui.py
 ```
 
 ## Building and publishing a GitHub release
