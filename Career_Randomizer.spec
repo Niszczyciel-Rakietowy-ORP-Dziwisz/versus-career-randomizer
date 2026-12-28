@@ -21,7 +21,7 @@ datas.extend(
 )
 
 a = Analysis(
-    [str(project_dir / "versus_randomizer_gui_new.py")],
+    [str(project_dir / "versus_randomizer_gui.py")],
     pathex=[str(project_dir)],
     binaries=[],
     datas=datas,
