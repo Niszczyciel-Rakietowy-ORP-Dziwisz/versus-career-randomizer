@@ -1,5 +1,38 @@
 # Vermintide 2 Career Randomizer
 
+## Install the app
+
+Download a ready-to-run app package from the
+[latest GitHub release](https://github.com/Niszczyciel-Rakietowy-ORP-Dziwisz/versus-career-randomizer/releases/latest).
+You do not need to install Python. Choose the package for your operating
+system:
+
+### Windows
+
+1. Download `Vermintide2CareerRandomizer-<version>-windows-x64.zip`.
+2. In File Explorer, open the downloaded ZIP file and select **Extract all**.
+3. Open the extracted `Vermintide2CareerRandomizer` folder and double-click
+   `Vermintide2CareerRandomizer.exe`.
+4. Keep the extracted folder intact while using the app; the other files in it
+   are needed to run the program.
+
+Windows may show a Microsoft Defender SmartScreen warning because the app is
+not digitally signed. Only run it if you downloaded it from the official
+GitHub release linked above.
+
+### Linux
+
+1. Download `Vermintide2CareerRandomizer-<version>-linux-x64.tar.gz`.
+2. Open the downloaded archive and choose **Extract** or **Extract Here**.
+3. Open the extracted `Vermintide2CareerRandomizer` folder and run the
+   `Vermintide2CareerRandomizer` application inside it. If your file manager
+   asks, choose **Run** or **Execute**.
+4. Keep the extracted folder intact while using the app; the other files in it
+   are needed to run the program.
+
+The Linux package is for 64-bit x86 computers and targets Ubuntu 22.04 and
+compatible systems, but it should work on other linux distros.
+
 ## Linux, WSL, and macOS setup
 
 Run the setup script from the project directory:
