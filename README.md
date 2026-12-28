@@ -36,8 +36,10 @@ py -3 -m venv .venv
 
 The `Build and publish release` GitHub Actions workflow builds separate
 Windows x64 and Linux x64 packages when a version tag (`v*`) is pushed. It
-publishes both archives to a GitHub Release. You can also run the workflow
-manually from the Actions tab to test the builds without publishing a release.
+creates a GitHub Release using that exact tag and includes it in both archive
+filenames (for example, `Vermintide2CareerRandomizer-v1.0.0-windows-x64.zip`).
+You can also run the workflow manually from the Actions tab to test the builds
+without publishing a release.
 
 To build locally, install the build dependencies and run PyInstaller:
 
