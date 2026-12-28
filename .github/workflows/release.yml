@@ -25,12 +25,12 @@ jobs:
             archive: Vermintide2CareerRandomizer-${{ github.ref_name }}-linux-x64.tar.gz
     steps:
       - name: Check out source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
@@ -53,7 +53,7 @@ jobs:
         run: tar -C dist -czf "${{ matrix.archive }}" Vermintide2CareerRandomizer
 
       - name: Upload release package
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: release-${{ github.ref_name }}-${{ matrix.platform }}
           path: ${{ matrix.archive }}
@@ -68,7 +68,7 @@ jobs:
       contents: write
     steps:
       - name: Download platform packages
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v7
         with:
           pattern: release-*
           path: release-assets
